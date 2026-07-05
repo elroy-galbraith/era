@@ -22,7 +22,7 @@ import json
 
 
 import futs
-from sandbox import Sandbox
+from sandbox import Sandbox, LocalSandbox
 from llm import GeminiLLM
 
 
@@ -196,9 +196,10 @@ def run_experiment(iterations=10):
     y_val = prepare_data()
 
     llm = GeminiLLM(api_key)
-    # `timeout_seconds` is a per-run argument on Sandbox.run(), not a constructor
-    # argument. Plug in your own concrete Sandbox implementation here.
-    sandbox = Sandbox()
+    # LocalSandbox runs generated code with NO isolation from the host — fine for
+    # local experimentation, unsafe for untrusted use. `timeout_seconds` is a
+    # per-run argument on Sandbox.run(), applied via the executor below.
+    sandbox = LocalSandbox()
     
     problem = PlaygroundProblem("Improve the regression model for the California Housing dataset.")
     
