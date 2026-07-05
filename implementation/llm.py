@@ -9,7 +9,7 @@ class LLM(Protocol):
         ... 
 
 class GeminiLLM:
-    def __init__(self, api_key: str, model_name: str = "gemini-2.5-flash-image"):
+    def __init__(self, api_key: str, model_name: str = "gemini-2.5-flash"):
         self.client = genai.Client(api_key=api_key, vertexai=False)
         self.model_name = model_name
 
